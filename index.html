@@ -148,6 +148,31 @@
             transform: translateY(-3px);
         }
 
+        /* BOTÃO SALVAR PDF */
+
+        .botao-pdf {
+            display: inline-block;
+            background-color: #9c4663;
+            color: white;
+            padding: 13px 25px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 15px;
+            margin: 20px auto;
+            transition: 0.3s;
+        }
+
+        .botao-pdf:hover {
+            background-color: #77334b;
+            transform: translateY(-3px);
+        }
+
+        .area-pdf {
+            text-align: center;
+            padding: 10px;
+        }
+
         /* HABILIDADES */
 
         .destaques {
@@ -245,7 +270,6 @@
 
         /* RESUMO DA WISHLIST */
 
-        
         /* PROJETOS */
 
         .projetos {
@@ -326,8 +350,50 @@
             outline-offset: 4px;
         }
 
-    </style> 
-    
+        /* CONFIGURAÇÕES DE IMPRESSÃO DO PDF */
+
+        @media print {
+
+            /* Esconde o botão de PDF */
+            .area-pdf {
+                display: none !important;
+            }
+
+            /* Esconde o menu */
+            header {
+                display: none !important;
+            }
+
+            /* Remove efeitos de animação */
+            * {
+                animation: none !important;
+                transition: none !important;
+                box-shadow: none !important;
+            }
+
+            body {
+                background-color: white;
+                color: black;
+                overflow: visible;
+            }
+
+            /* Evita cortes nos cards e nas fotos */
+            .card,
+            .fotos-hobbies img {
+                break-inside: avoid;
+            }
+
+            /* Mantém as cores na impressão */
+            .destaques,
+            footer {
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+
+        }
+
+    </style>
+
 </head>
 
 <body>
@@ -350,6 +416,16 @@
     </header>
 
     <main>
+
+        <!-- BOTÃO PARA SALVAR O PORTFÓLIO EM PDF -->
+
+        <div class="area-pdf">
+
+            <button class="botao-pdf" onclick="salvarPDF()">
+                📄 Salvar portfólio em PDF
+            </button>
+
+        </div>
 
         <!-- INÍCIO -->
 
@@ -468,12 +544,6 @@
                     Minha wishlist →
                 </a>
 
-        
-
-                    </div>
-
-                </div>
-
             </div>
 
             <!-- FOTOS DOS HOBBIES -->
@@ -573,6 +643,15 @@
 
         // Atualiza também quando o navegador retorna à página
         window.addEventListener("pageshow", atualizarResumo);
+
+        // FUNÇÃO PARA SALVAR O PORTFÓLIO EM PDF
+
+        function salvarPDF() {
+
+            // Abre a janela de impressão do navegador
+            window.print();
+
+        }
 
     </script>
 
