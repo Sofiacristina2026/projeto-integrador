@@ -10,7 +10,6 @@
 
     <meta name="referrer" content="strict-origin-when-cross-origin">
 
-    <!-- Permite o funcionamento do JavaScript da página -->
     <meta http-equiv="Content-Security-Policy"
         content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'self';">
 
@@ -73,34 +72,55 @@
             color: #df83a0;
         }
 
-        /* INÍCIO */
+        /* INÍCIO E APRESENTAÇÃO */
 
         .inicio {
-            min-height: 480px;
+            min-height: 550px;
             display: flex;
             align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+            padding: 60px 10%;
+        }
+
+        .inicio-foto {
+            width: 48%;
+            display: flex;
             justify-content: center;
-            text-align: center;
-            position: relative;
-            padding: 60px 20px;
+            align-items: center;
         }
 
-        .inicio h1 {
-            font-size: clamp(40px, 10vw, 125px);
-            font-weight: normal;
-            letter-spacing: -3px;
-            color: black;
-            overflow-wrap: break-word;
-        }
-
-        .inicio img {
-            width: 280px;
-            height: 280px;
+        .inicio-foto img {
+            width: 100%;
+            max-width: 480px;
+            height: 520px;
             object-fit: cover;
-            border-radius: 50%;
+            border-radius: 25px;
             border: 8px solid #f3c3d1;
-            position: absolute;
-            z-index: 2;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .inicio-texto {
+            width: 52%;
+        }
+
+        .inicio-texto .subtitulo {
+            color: #df83a0;
+            font-size: 16px;
+        }
+
+        .inicio-texto h1 {
+            font-size: clamp(40px, 5vw, 65px);
+            font-weight: normal;
+            margin: 15px 0;
+            letter-spacing: -2px;
+        }
+
+        .inicio-texto p {
+            color: #777;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 15px;
         }
 
         /* SOBRE MIM */
@@ -245,7 +265,7 @@
             margin-bottom: 15px;
         }
 
-        /* FOTOS */
+        /* FOTOS DOS HOBBIES */
 
         .fotos-hobbies {
             display: grid;
@@ -267,8 +287,6 @@
         .fotos-hobbies img:hover {
             transform: translateY(-5px);
         }
-
-        /* RESUMO DA WISHLIST */
 
         /* PROJETOS */
 
@@ -311,12 +329,24 @@
             }
 
             .inicio {
-                min-height: 350px;
+                flex-direction: column;
+                text-align: center;
+                padding: 40px 7%;
+                gap: 35px;
             }
 
-            .inicio img {
-                width: 190px;
-                height: 190px;
+            .inicio-foto,
+            .inicio-texto {
+                width: 100%;
+            }
+
+            .inicio-foto img {
+                max-width: 350px;
+                height: 380px;
+            }
+
+            .inicio-texto h1 {
+                font-size: 42px;
             }
 
             .sobre {
@@ -339,10 +369,6 @@
             .fotos-hobbies img {
                 height: 230px;
             }
-
-            .numeros-leitura {
-                justify-content: center;
-            }
         }
 
         a:focus-visible {
@@ -354,17 +380,11 @@
 
         @media print {
 
-            /* Esconde o botão de PDF */
-            .area-pdf {
-                display: none !important;
-            }
-
-            /* Esconde o menu */
+            .area-pdf,
             header {
                 display: none !important;
             }
 
-            /* Remove efeitos de animação */
             * {
                 animation: none !important;
                 transition: none !important;
@@ -377,19 +397,17 @@
                 overflow: visible;
             }
 
-            /* Evita cortes nos cards e nas fotos */
             .card,
-            .fotos-hobbies img {
+            .fotos-hobbies img,
+            .inicio-foto img {
                 break-inside: avoid;
             }
 
-            /* Mantém as cores na impressão */
             .destaques,
             footer {
                 print-color-adjust: exact;
                 -webkit-print-color-adjust: exact;
             }
-
         }
 
     </style>
@@ -417,7 +435,7 @@
 
     <main>
 
-        <!-- BOTÃO PARA SALVAR O PORTFÓLIO EM PDF -->
+        <!-- BOTÃO PDF -->
 
         <div class="area-pdf">
 
@@ -427,12 +445,48 @@
 
         </div>
 
-        <!-- INÍCIO -->
+        <!-- APRESENTAÇÃO INICIAL -->
 
         <section class="inicio" id="inicio">
 
-            <img src="fotos/foto.webp"
-                alt="Fotografia de apresentação de Sofia">
+            <!-- FOTO DO LADO ESQUERDO -->
+
+            <div class="inicio-foto">
+
+                <img src="fotos/foto.webp"
+                    alt="Fotografia de apresentação de Sofia">
+
+            </div>
+
+            <!-- TEXTO DO LADO DIREITO -->
+
+            <div class="inicio-texto">
+
+                <span class="subtitulo">
+                    Olá! Seja bem-vindo(a) ao meu portfólio.
+                </span>
+
+                <h1>
+                    Sofia Cristina
+                </h1>
+
+                <p>
+                    Tenho 16 anos e sou estudante de Tecnologia da Informação.
+                    Estou iniciando minha trajetória na área de desenvolvimento
+                    e descobrindo novas possibilidades por meio da tecnologia.
+                </p>
+
+                <p>
+                    Além da tecnologia, sou apaixonada por arte, leitura e
+                    trabalhos manuais. Acredito que criatividade e conhecimento
+                    podem caminhar juntos!
+                </p>
+
+                <a href="#sobre" class="botao">
+                    Conheça mais sobre mim →
+                </a>
+
+            </div>
 
         </section>
 
@@ -517,8 +571,9 @@
                 <h2>Alguns dos meus hobbies</h2>
 
                 <p>
-                    Nas minhas horas vagas gosto de aproveitar meu tempo com diversas coisas, eu sou da área das artes amo realizar coisas manuais. Alguns dos meus hobbies são
-                    costurar, bordar, ler, jogar vôlei e experimentar
+                    Nas minhas horas vagas gosto de aproveitar meu tempo com diversas coisas.
+                    Sou da área das artes e amo realizar coisas manuais. Alguns dos meus
+                    hobbies são costurar, bordar, ler, jogar vôlei e experimentar
                     esportes novos.
                 </p>
 
@@ -530,7 +585,8 @@
 
                 <p>
                     Outra coisa que amo é fazer as unhas. Gosto de
-                    testar cores e fazer unhas diferentes sempre vou me inspirando no pinterest.
+                    testar cores e fazer unhas diferentes, sempre
+                    vou me inspirando no Pinterest.
                 </p>
 
                 <p>
@@ -545,8 +601,6 @@
                 </a>
 
             </div>
-
-            <!-- FOTOS DOS HOBBIES -->
 
             <div class="fotos-hobbies">
 
@@ -592,63 +646,14 @@
 
     </footer>
 
-    <!-- JAVASCRIPT: CARREGAR OS LIVROS SALVOS -->
+    <!-- JAVASCRIPT -->
 
     <script>
-
-        // Mesma chave utilizada na página da wishlist
-        const CHAVE = "meusLivros";
-
-        function atualizarResumo() {
-
-            try {
-
-                // Busca os livros salvos no navegador
-                const dados = localStorage.getItem(CHAVE);
-
-                const livros = dados ? JSON.parse(dados) : [];
-
-                // Verifica se os dados são uma lista
-                if (!Array.isArray(livros)) {
-                    throw new Error("Dados inválidos");
-                }
-
-                // Conta os livros de cada categoria
-                const lidos = livros.filter(
-                    livro => livro && livro.status === "lido"
-                ).length;
-
-                const wishlist = livros.filter(
-                    livro => livro && livro.status === "wishlist"
-                ).length;
-
-                // Atualiza os números na página
-                document.getElementById("totalLidos").textContent = lidos;
-
-                document.getElementById("totalWishlist").textContent = wishlist;
-
-                document.getElementById("totalLivros").textContent =
-                    lidos + wishlist;
-
-            } catch (erro) {
-
-                console.error("Erro ao carregar a wishlist:", erro);
-
-            }
-
-        }
-
-        // Atualiza quando a página é aberta
-        atualizarResumo();
-
-        // Atualiza também quando o navegador retorna à página
-        window.addEventListener("pageshow", atualizarResumo);
 
         // FUNÇÃO PARA SALVAR O PORTFÓLIO EM PDF
 
         function salvarPDF() {
 
-            // Abre a janela de impressão do navegador
             window.print();
 
         }
